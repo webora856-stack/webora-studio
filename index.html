@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Webora Studio</title>
+<meta name="claude:search" content="Site vitrine en français de Webora Studio, qui crée des sites web pour les petites entreprises. On y découvre les services, des exemples de sites par métier, la méthode, les tarifs indicatifs, une FAQ et un formulaire pour préparer une demande de devis.">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* Plan : héros avec vitrine interactive par métier, puis services, méthode, tarifs, FAQ, devis */
+:root{--bg:#f5f6fc;--card:#fff;--ink:#15163b;--muted:#565977;--line:#dcdef0;--accent:#3d35d9;--on:#fff;--sun:#ffc93c;--display:'Bricolage Grotesque',system-ui,sans-serif;--body:'DM Sans',system-ui,sans-serif}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1027;--card:#181a38;--ink:#eef0ff;--muted:#adb0d0;--line:#2d3058;--accent:#9d97ff;--on:#11122b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1027;--card:#181a38;--ink:#eef0ff;--muted:#adb0d0;--line:#2d3058;--accent:#9d97ff;--on:#11122b;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--body)}
+h1,h2,h3{font-family:var(--display);line-height:1.08;margin:0 0 .5em;text-wrap:balance}h2{font-size:clamp(1.8rem,4vw,2.7rem)}h3{font-size:1.3rem}
+.wrap{max-width:1100px;margin:auto;padding:0 20px}section{padding:64px 0}a{color:inherit}:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.btn{display:inline-block;border:2px solid var(--accent);background:var(--accent);color:var(--on);border-radius:999px;padding:11px 22px;font:700 1rem var(--body);text-decoration:none;cursor:pointer}.ghost{background:transparent;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<style>
+header .wrap{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-top:18px;padding-bottom:18px}
+.logo{font:800 1.35rem var(--display);text-decoration:none;white-space:nowrap}.logo span{color:var(--accent)}
+nav{display:flex;gap:22px;align-items:center}nav a{text-decoration:none;font-weight:500}nav .btn{padding:7px 18px}
+@media(max-width:700px){nav a:not(.btn){display:none}}
+</style>
+<header><div class="wrap"><a class="logo" href="#top">Webora<span> Studio</span></a>
+<nav><a href="#services">Services</a><a href="#methode">Méthode</a><a href="#tarifs">Tarifs</a><a href="#faq">Questions</a><a class="btn" href="#devis">Devis gratuit</a></nav></div></header>
+
+<style>
+#top{padding-top:36px}.hero{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.hero>*{min-width:0}
+h1{font-size:clamp(2.3rem,5.4vw,4rem)}h1 mark{background:linear-gradient(transparent 62%,var(--sun) 62% 92%,transparent 92%);color:inherit}
+.lead{color:var(--muted);font-size:1.15rem}.actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.tabs button{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 14px;font:500 .9rem var(--body);cursor:pointer}.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+.browser{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--card);box-shadow:0 24px 50px -28px #15163b88}
+.bar{display:flex;gap:6px;align-items:center;padding:10px 14px;border-bottom:1px solid var(--line);font-size:.8rem;color:var(--muted)}.bar i{width:9px;height:9px;border-radius:50%;background:var(--line)}
+.site{--c:#7a3b12;--t:#fff1d6;background:var(--t);color:#22170f;padding:26px}.site small{font-weight:700;color:var(--c)}.site h3{font-size:1.9rem;margin:.3em 0}
+.site .cta{display:inline-block;background:var(--c);color:#fff;border-radius:8px;padding:8px 16px;font-weight:700;font-size:.9rem}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.tiles div{background:#fff;border-radius:10px;padding:12px;font-size:.82rem;font-weight:700;border-top:4px solid var(--c)}
+.note{font-size:.82rem;color:var(--muted);margin:8px 0 0}
+@media(max-width:850px){.hero{grid-template-columns:1fr}}
+</style>
+<main>
+<section id="top"><div class="wrap hero"><div>
+<h1>Votre commerce mérite un site <mark>qui vous ressemble</mark>.</h1>
+<p class="lead">Webora Studio crée des sites web clairs et rapides pour les artisans, commerçants et petites entreprises. Vous vous occupez de vos clients, nous nous occupons de votre présence en ligne.</p>
+<div class="actions"><a class="btn" href="#devis">Demander un devis</a><a class="btn ghost" href="#tarifs">Voir les tarifs</a></div></div>
+<div><div class="tabs" role="group" aria-label="Choisir un métier">
+<button type="button" data-k="0" aria-pressed="true">Boulangerie</button><button type="button" data-k="1" aria-pressed="false">Coiffeur</button><button type="button" data-k="2" aria-pressed="false">Plombier</button></div>
+<div class="browser"><div class="bar"><i></i><i></i><i></i><span id="url">boulangerie-exemple.fr</span></div>
+<div class="site" id="site" aria-live="polite"><small id="s-top">Pain au levain, chaque matin</small><h3 id="s-h">La Mie Dorée</h3><span class="cta" id="s-cta">Commander un gâteau</span>
+<div class="tiles"><div id="t0">Nos pains</div><div id="t1">Horaires</div><div id="t2">Nous trouver</div></div></div></div>
+<p class="note">Exemples fictifs, pour vous montrer ce que votre site pourrait être.</p></div></div></section>
+
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:28px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px}.card p{color:var(--muted);margin:0}
+</style>
+<section id="services"><div class="wrap"><h2>Ce que nous faisons pour vous</h2>
+<div class="grid">
+<div class="card"><h3>Site vitrine</h3><p>Présentez votre activité, vos prestations, vos horaires et vos coordonnées sur un site soigné.</p></div>
+<div class="card"><h3>Boutique en ligne</h3><p>Vendez vos produits avec paiement sécurisé, retrait en magasin ou livraison.</p></div>
+<div class="card"><h3>Réservation et devis</h3><p>Vos clients prennent rendez-vous ou envoient leur demande, même quand vous êtes fermé.</p></div>
+<div class="card"><h3>Référencement local</h3><p>Des pages pensées pour être trouvées par les personnes qui cherchent votre métier près de chez elles.</p></div>
+<div class="card"><h3>Adapté au mobile</h3><p>Un affichage confortable sur téléphone, tablette et ordinateur.</p></div>
+<div class="card"><h3>Maintenance</h3><p>Mises à jour, sauvegardes et petites modifications, pour que votre site reste à jour.</p></div>
+</div></div></section>
+
+<style>
+.steps{list-style:none;padding:0;counter-reset:s}.steps li{counter-increment:s;display:grid;grid-template-columns:56px 1fr;gap:16px;padding:22px 0;border-top:1px solid var(--line)}.steps li::before{content:counter(s);font:800 2.2rem var(--display);color:var(--accent);line-height:1}.steps h3{margin:0}.steps p{margin:4px 0 0;color:var(--muted)}
+</style>
+<section id="methode"><div class="wrap"><h2>De votre idée à votre site en quatre étapes</h2>
+<ol class="steps">
+<li><div><h3>Échange</h3><p>Nous parlons de votre métier, de vos clients et de vos objectifs.</p></div></li>
+<li><div><h3>Maquette</h3><p>Vous voyez le design avant le développement et demandez vos ajustements.</p></div></li>
+<li><div><h3>Création</h3><p>Nous construisons le site, intégrons vos textes et photos, puis testons sur mobile.</p></div></li>
+<li><div><h3>Mise en ligne</h3><p>Nous publions le site et vous montrons comment le faire vivre.</p></div></li>
+</ol></div></section>
+
+<style>
+.price{font:800 4rem var(--display);margin:0 0 4px}.one{max-width:420px;margin:28px auto 0;text-align:center;border:2px solid var(--accent)}.one p{margin-bottom:20px}
+</style>
+<section id="tarifs"><div class="wrap" style="text-align:center"><h2>Un tarif simple</h2>
+<div class="card one"><div class="price">300 €</div><p>le site web</p><a class="btn" href="#devis">Demander mon site</a></div></div></section>
+
+<style>
+details{border-bottom:1px solid var(--line);padding:16px 0}summary{font-weight:700;cursor:pointer}details p{color:var(--muted);margin:10px 0 0}
+</style>
+<section id="faq"><div class="wrap"><h2>Questions fréquentes</h2>
+<details><summary>Combien de temps faut-il pour créer un site ?</summary><p>Cela dépend de la taille du projet et de la rapidité à réunir textes et photos. Un calendrier est précisé dans le devis.</p></details>
+<details><summary>Dois-je fournir les textes et les photos ?</summary><p>Vous pouvez fournir les vôtres, ou nous demander de l'aide pour les préparer.</p></details>
+<details><summary>Le nom de domaine et l'hébergement sont-ils inclus ?</summary><p>Ils sont détaillés à part dans le devis, avec leur coût annuel.</p></details>
+<details><summary>Pourrai-je modifier mon site moi-même ?</summary><p>Oui, si vous le souhaitez. Nous pouvons aussi nous charger des modifications avec la maintenance.</p></details>
+</div></section>
+
+<style>
+form{display:grid;grid-template-columns:1fr 1fr;gap:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:26px}label{display:grid;gap:6px;font-weight:500;min-width:0}input,select,textarea{font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:11px;width:100%}.full{grid-column:1/-1}#out{white-space:pre-wrap;font:inherit;background:var(--bg);border-radius:10px;padding:16px}
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--muted);font-size:.9rem}
+@media(max-width:600px){form{grid-template-columns:1fr}}
+</style>
+<section id="devis"><div class="wrap"><h2>Parlons de votre projet</h2><p class="lead">Remplissez ces quelques champs pour préparer votre demande de devis.</p>
+<form id="f">
+<label>Votre nom<input id="nom" required autocomplete="name"></label>
+<label>Votre entreprise<input id="ent" autocomplete="organization"></label>
+<label class="full">E-mail ou téléphone<input id="contact" required></label>
+<label class="full">Votre projet<textarea id="msg" rows="4" required></textarea></label>
+<div class="full"><button class="btn" type="submit">Préparer ma demande</button></div>
+<div class="full" id="res" hidden><p><strong>Votre demande est prête, mais pas encore envoyée.</strong> Copiez-la et envoyez-la à Webora Studio.</p><div id="out"></div><p><button class="btn ghost" type="button" id="copy">Copier le texte</button></p></div>
+</form></div></section>
+</main>
+<footer><div class="wrap">© 2026 Webora Studio. Création de sites web pour les petites entreprises.</div></footer>
+<script>
+const $=i=>document.getElementById(i);
+const D=[["boulangerie-exemple.fr","Pain au levain, chaque matin","La Mie Dorée","Commander un gâteau","Nos pains","Horaires","Nous trouver","#7a3b12","#fff1d6"],
+["coiffeur-exemple.fr","Coupe, couleur, barbe","Atelier Mèche","Prendre rendez-vous","Prestations","L'équipe","Tarifs","#8c1f5c","#ffe6f1"],
+["plombier-exemple.fr","Dépannage et rénovation","Durand Plomberie","Demander un devis","Urgences","Réalisations","Zone couverte","#0b5c8c","#e2f3ff"]];
+document.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>{const d=D[b.dataset.k];['url','s-top','s-h','s-cta','t0','t1','t2'].forEach((id,i)=>$(id).textContent=d[i]);$('site').style.setProperty('--c',d[7]);$('site').style.setProperty('--t',d[8]);document.querySelectorAll('[data-k]').forEach(x=>x.setAttribute('aria-pressed',x===b))});
+$('f').onsubmit=e=>{e.preventDefault();$('out').textContent=`Bonjour Webora Studio,\n\nNom : ${$('nom').value}\nEntreprise : ${$('ent').value||'-'}\nContact : ${$('contact').value}\n\nMon projet :\n${$('msg').value}`;$('res').hidden=false};
+$('copy').onclick=()=>navigator.clipboard.writeText($('out').textContent).then(()=>$('copy').textContent='Texte copié').catch(()=>$('copy').textContent='Sélectionnez le texte pour le copier');
+const F=['nom','ent','contact','msg'],h=window.claude?.hot;
+h?.snapshot(()=>Object.fromEntries(F.map(i=>[i,$(i).value])));
+const start=d=>F.forEach(i=>{if(d?.[i])$(i).value=d[i]});h?.ready?h.ready(start):start(h?.data);
+</script>
+</body>
+</html>
